@@ -1,4 +1,11 @@
 services:
+  - type: keyvalue
+    name: sprintspace-cache
+    plan: free
+    region: singapore
+    ipAllowList: []
+    maxmemoryPolicy: allkeys-lru
+
   - type: web
     name: sprintspace-api
     runtime: docker
@@ -26,7 +33,10 @@ services:
       - key: MONGODB_URI
         sync: false
       - key: REDIS_URL
-        sync: false
+        fromService:
+          type: keyvalue
+          name: sprintspace-cache
+          property: connectionString
       - key: JWT_ACCESS_SECRET
         generateValue: true
       - key: JWT_REFRESH_SECRET
